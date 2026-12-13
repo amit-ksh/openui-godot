@@ -21,7 +21,7 @@ Two products in one addon:
 
 ## Install in under 2 minutes
 
-1. Download `openui-godot-0.1.0.zip` from the repo's Releases page (or build it: `bash tools/package.sh`, output in `dist/`).
+1. Download `openui-godot-0.1.1.zip` from the repo's Releases page (or build it: `bash tools/package.sh`, output in `dist/`).
 2. Unzip it into your project root. The archive holds `addons/openui/...` (plus `LICENSE`, `LICENSE-openui` and `THIRD_PARTY_NOTICES.md` inside that folder), so you end up with `res://addons/openui/`.
 3. **Project > Project Settings > Plugins**, tick **OpenUI**.
 4. Open the **OpenUI** dock (right side, next to the Inspector), type anything, press **Send**. **Offline mode is on by default**: it replays recorded streams, so no API key and no network are needed.
@@ -30,7 +30,7 @@ Requires Godot **4.4 or newer** (standard build, no .NET). Tested only on 4.7.2;
 
 ## Run the example offline, no key
 
-Download `openui-godot-demo-0.1.0.zip` (the complete project: addon, demo, tests) and open the unzipped `openui-godot-demo-0.1.0/project.godot` in Godot 4.7. Or, from a clone, open `godot/project.godot`. The addon is already enabled in it.
+Download `openui-godot-demo-0.1.1.zip` (the complete project: addon, demo, tests) and open the unzipped `openui-godot-demo-0.1.1/project.godot` in Godot 4.7. Or, from a clone, open `godot/project.godot`. The addon is already enabled in it.
 
 | What | How |
 |------|-----|

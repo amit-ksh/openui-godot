@@ -5,8 +5,8 @@ Deadline: **Sun Dec 20, 2026, 11:59 PM PT**. Target submit: **Sat Dec 19**.
 We submit **three individual Renderer-track entries from one repository** (`github.com/amit-ksh/openui-connector`, MIT). Each entry's submission links to its own subfolder README, which is that entry's landing page. A second renderer for a stack that already has one does not count, so each entry is framed as its own stack: Godot (pure GDScript), Blender (extension with an RNA slot pool and undoable tools), Windows desktop WPF driven from PowerShell.
 
 ## Shared, once for the repo
-- [ ] Repo is **public** and the LICENSE (MIT) shows; tag `v0.1.0`
-- [ ] GitHub release `v0.1.0` with two zips from `bash tools/package.sh` (upload `dist/*`; CI also uploads two zips as the `openui-godot-release` artifact)
+- [ ] Repo is **public** and the LICENSE (MIT) shows; tag `v0.1.1`
+- [ ] GitHub release `v0.1.1` with two zips from `bash tools/package.sh` (upload `dist/*`; CI also uploads two zips as the `openui-godot-release` artifact)
 - [ ] CI is green on `main` (first run on GitHub still to be confirmed: Godot suites, Blender 4.2 LTS, PowerShell 5.1 and 7, packaging)
 - [ ] Root `README.md` index, the hosted guide (https://amit-ksh.github.io/openui-connector/guide.html), THIRD_PARTY_NOTICES (OpenUI MIT, fixtures), "Unofficial, not affiliated with Thesys"
 - [ ] Fresh-machine install test per entry from the release zips (done locally from `dist/`; repeat from the GitHub download)

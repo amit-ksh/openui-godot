@@ -13,7 +13,7 @@ Built for the Burn The Chat buildathon, Renderer track.
 
 ## Install
 
-Godot 4.4+ (tested on 4.7.2): unzip `openui-godot-0.1.0.zip` into your project root, then enable the plugin under **Project > Project Settings > Plugins**.
+Godot 4.4+ (tested on 4.7.2): unzip `openui-godot-0.1.1.zip` into your project root, then enable the plugin under **Project > Project Settings > Plugins**.
 
 The entry has an offline mode (recorded streams, no key, no network) so you can try it straight after installing, and live presets for OpenAI-compatible endpoints (Nebius DeepSeek V4.1 Flash is the default preset).
 

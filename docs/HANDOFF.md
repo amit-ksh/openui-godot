@@ -32,7 +32,7 @@ You are continuing work on **openui-connector**, a native **OpenUI Lang renderer
 2. ~~Real-model smoke test~~ Done for Nebius (see "Live tests and provider presets" below). Still to do: click through the dock with a live model in the real editor.
 3. Live editor click-through (dock in the real editor: send, drag slider, confirm dialog, Ctrl+Z). Headless tests load the plugin but do not click.
 4. Record the GIF and the 60 to 90 s demo video; fill the TODO markers in `README.md`.
-5. Make the repo public, tag `v0.1.0`, create a release with the two zips and `SHA256SUMS.txt`.
+5. Make the repo public, tag `v0.1.1`, create a release with the two zips and `SHA256SUMS.txt`.
 6. Fresh-machine install test (new project, copy addon, enable, offline Send). Test on an older Godot (4.4) to confirm the declared minimum.
 7. Submission form and public post (see `docs/11-submission-checklist.md`).
 8. Optional: Godot Asset Library listing; enforce the remaining `docs/09-security.md` resource limits; markdown in `TextContent`; run Level 2 against real Controls.
