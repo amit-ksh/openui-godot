@@ -12,7 +12,7 @@
 
 > Unofficial. Not affiliated with Thesys. It ports the logic of the MIT-licensed [OpenUI](https://github.com/thesysdev/openui) language runtime to GDScript. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-Burn The Chat buildathon, Renderer track, entry 1 of 3. Same core design, three native hosts: [Godot](../godot/) (this one), [Blender](../blender/README.md), [PowerShell / WPF](../powershell/README.md). Overview: [root README](../README.md). User guide for all three: [docs/guide.html](../docs/guide.html) (download it or clone the repo and open it in a browser; GitHub shows HTML as source).
+Burn The Chat buildathon, Renderer track. Same core design as its sibling renderers: [Blender](https://github.com/amit-ksh/openui-blender), [PowerShell / WPF](https://github.com/amit-ksh/openui-powershell). Overview: [root README](../README.md). User guide: [hosted guide](https://amit-ksh.github.io/openui-connector/guide.html).
 
 Two products in one addon:
 
@@ -21,7 +21,7 @@ Two products in one addon:
 
 ## Install in under 2 minutes
 
-1. Download `openui-godot-0.1.0.zip` from the repo's Releases page (or build it: `bash tools/package_all.sh`, output in `dist/`).
+1. Download `openui-godot-0.1.0.zip` from the repo's Releases page (or build it: `bash tools/package.sh`, output in `dist/`).
 2. Unzip it into your project root. The archive holds `addons/openui/...` (plus `LICENSE`, `LICENSE-openui` and `THIRD_PARTY_NOTICES.md` inside that folder), so you end up with `res://addons/openui/`.
 3. **Project > Project Settings > Plugins**, tick **OpenUI**.
 4. Open the **OpenUI** dock (right side, next to the Inspector), type anything, press **Send**. **Offline mode is on by default**: it replays recorded streams, so no API key and no network are needed.

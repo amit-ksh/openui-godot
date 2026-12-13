@@ -1,74 +1,66 @@
-# OpenUI connector
+# OpenUI for Godot
 
-**One OpenUI Lang design, three native renderers: Godot, Blender and PowerShell (WPF).** Each host reads OpenUI Lang (generative UI from an LLM), draws real native widgets, and renders them live while the answer streams. Each is a self-contained, installable entry with its own README.
+**A pure-GDScript renderer that turns OpenUI Lang (generative UI from an LLM) into native Godot Controls, live while the answer streams.** An editor dock streams UI into real Controls, the `OpenUISurface` runtime SDK drops the same renderer into a game, and a themed in-game shop and a turn-based tank duel demo it. No binaries, no GDExtension, no C#, no Node at runtime.
 
-[![CI](https://github.com/amit-ksh/openui-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/amit-ksh/openui-connector/actions/workflows/ci.yml)
+[![CI](https://github.com/amit-ksh/openui-godot/actions/workflows/ci.yml/badge.svg)](https://github.com/amit-ksh/openui-godot/actions/workflows/ci.yml)
 ![Conformance](https://img.shields.io/badge/OpenUI%20conformance-59%2F59%20%C2%B7%2012%2F12-brightgreen)
+![Godot](https://img.shields.io/badge/Godot-4.4%2B%20(tested%20on%204.7.2)-478cbf)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> Unofficial. Not affiliated with Thesys. The cores port the logic of the MIT-licensed [OpenUI](https://github.com/thesysdev/openui) language runtime. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+> Unofficial. Not affiliated with Thesys. The core ports the logic of the MIT-licensed [OpenUI](https://github.com/thesysdev/openui) language runtime to GDScript. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Built for the Burn The Chat buildathon, Renderer track, as three entries from one repository.
+Built for the Burn The Chat buildathon, Renderer track.
 
-## The three entries
+## Install
 
-| Entry | Platform and core | What you get | Install in one line | |
-|---|---|---|---|---|
-| **[Godot](godot/README.md)** | Godot 4.4+ (tested on 4.7.2), pure GDScript | Editor dock that streams UI into real Controls, plus the `OpenUISurface` runtime SDK and a themed in-game shop demo | Unzip `openui-godot-0.1.0.zip` into your project, enable the plugin | [godot/](godot/README.md) |
-| **[Blender](blender/README.md)** | Blender 4.2 LTS+ extension, pure Python | Sidebar panel in the 3D Viewport that streams into `UILayout`, with undoable whitelisted object, material and modifier tools | Preferences > Get Extensions > Install from Disk > `openui_blender-0.1.0.zip` | [blender/](blender/README.md) |
-| **[PowerShell](powershell/README.md)** | Windows PowerShell 5.1 and PowerShell 7, C# core compiled at import, WPF windows | `Show-OpenUI`: native WPF windows from a prompt or from pipeline objects, `Register-OpenUITool` for safe tools | `Expand-Archive openui-powershell-0.1.0.zip`, then `Import-Module .\OpenUI\OpenUI.psd1` | [powershell/](powershell/README.md) |
+Godot 4.4+ (tested on 4.7.2): unzip `openui-godot-0.1.0.zip` into your project root, then enable the plugin under **Project > Project Settings > Plugins**.
 
-Every entry has an offline mode (recorded streams, no key, no network) so you can try it straight after installing, and live presets for OpenAI-compatible endpoints (Nebius DeepSeek V4.1 Flash is the default preset).
+The entry has an offline mode (recorded streams, no key, no network) so you can try it straight after installing, and live presets for OpenAI-compatible endpoints (Nebius DeepSeek V4.1 Flash is the default preset).
 
-**User guide for all three:** [docs/guide.html](docs/guide.html), one page covering install, first UI, tools, safety and connecting a model. Download it or clone the repo and open it in a browser (GitHub shows HTML files as source).
+Full details, usage and the "For judges" section: [godot/README.md](godot/README.md). User guide (install, first UI, tools, safety, connecting a model): [hosted guide](https://amit-ksh.github.io/openui-connector/guide.html).
 
-## Shared conformance
+## Conformance
 
-All three cores run the same official OpenUI 1.0 fixtures, pinned and unedited in [`spec-fixtures/1.0/`](spec-fixtures/PINNED.md), and the system prompt of each is byte-compared against reference output (`godot/tests/golden/`). Observed in this repository:
+The GDScript core runs the official OpenUI 1.0 fixtures, pinned and unedited in [`spec-fixtures/1.0/`](spec-fixtures/PINNED.md), and its system prompt is byte-compared against reference output. Observed in this repository:
 
 | Core | Language | Level 1, program | Level 2, interactions | Prompt goldens |
 |---|---|---:|---:|---:|
 | Godot | GDScript | 59/59 | 12/12 | 5/5 |
-| Blender | Python | 59/59 | 12/12 | 5/5 |
-| PowerShell | C# | 59/59 | 12/12 | 5/5 |
 
-Level 2 runs against headless fake renderers, as the fixture README describes; each host's real widget wiring has its own tests (counts are in each README). Per-area results and the known gaps are in each entry's "For judges" section.
+Level 2 runs against a headless fake renderer, as the fixture README describes; the host's real widget wiring has its own tests (counts are in [godot/README.md](godot/README.md)).
 
 ## Run the tests
 
 ```
-bash tools/test_all.sh                                  # Godot (needs a Godot 4 binary: GODOT=/path/to/godot)
-bash blender/tools/test.sh                              # Blender (system Python, then Blender's Python when found)
-powershell -NoProfile -File powershell\tools\test.ps1   # Windows PowerShell 5.1
-pwsh -NoProfile -File powershell\tools\test.ps1         # PowerShell 7
+bash tools/test_all.sh      # needs a Godot 4 binary: GODOT=/path/to/godot
 ```
 
 ## Release archives
 
 ```
-bash tools/package_all.sh        # dist/ gets all four zips and one SHA256SUMS.txt
+bash tools/package.sh        # dist/ gets both zips and SHA256SUMS.txt
 ```
 
 | Archive | Contents |
 |---|---|
 | `openui-godot-<v>.zip` | `addons/openui/` (unzip into a project root) |
 | `openui-godot-demo-<v>.zip` | the complete `godot/` project (addon, demo, tests) |
-| `openui_blender-<v>.zip` | the Blender extension (`blender_manifest.toml` and `__init__.py` at the root) |
-| `openui-powershell-<v>.zip` | the `OpenUI/` module folder (no tests) |
 
 ## Repository layout
 
 | Folder | What is in it |
 |---|---|
 | `godot/` | Godot project: `addons/openui/` (the addon), `demo/`, `tests/` |
-| `blender/` | `openui_blender/` (the extension), `tests/`, `tools/` |
-| `powershell/` | `OpenUI/` (the module), `tests/`, `tools/` |
+| `tools/` | Scripts: tests (`test_all.sh`), packaging, library generator, opt-in live test |
 | `spec-fixtures/` | Official OpenUI conformance fixtures, never edited |
-| `tools/` | Cross-host scripts: tests, packaging, opt-in live tests |
-| `docs/` | The user guide, design notes, decisions and handoff |
-| `.github/workflows/ci.yml` | Godot, Blender (4.2 LTS) and PowerShell (5.1 and 7) tests, plus packaging |
+| `docs/` | Design notes, decisions and handoff |
+| `.github/workflows/ci.yml` | Godot 4.7.2 tests (headless, checksum-pinned download) and packaging |
 
-Design notes: [architecture](docs/02-architecture.md), [Godot](docs/05-godot-adapter.md), [PowerShell](docs/07-powershell-adapter.md), [security](docs/09-security.md), [testing](docs/10-testing-and-conformance.md), [decisions](docs/12-decisions.md), [submission checklist](docs/11-submission-checklist.md), [handoff](docs/HANDOFF.md).
+Design notes: [architecture](docs/02-architecture.md), [Godot adapter](docs/05-godot-adapter.md), [security](docs/09-security.md), [testing](docs/10-testing-and-conformance.md), [decisions](docs/12-decisions.md), [submission checklist](docs/11-submission-checklist.md), [handoff](docs/HANDOFF.md).
+
+## Sibling renderers
+
+The same OpenUI design for other hosts: [Blender](https://github.com/amit-ksh/openui-blender) and [PowerShell (WPF)](https://github.com/amit-ksh/openui-powershell).
 
 ## License
 

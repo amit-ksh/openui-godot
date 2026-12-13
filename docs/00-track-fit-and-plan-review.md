@@ -70,7 +70,7 @@ The requested order is Godot, then Blender, then PowerShell. Recommendation:
 
 1. **Godot: the submission.** Pure GDScript addon with both an editor dock and a runtime `Control` SDK. Runtime UI inside a shipped game is something no other renderer offers, and it is the strongest demo story.
 2. **Blender: second, only if Godot is finished by about Dec 17.** Two conformant Blender renderers already exist. If we do it, it is a separate entry, and it must differ clearly, e.g. by sharing a conformance-proven core design with Godot and demonstrating "one protocol, two native hosts". Otherwise it moves to post-hackathon.
-3. **PowerShell: post-hackathon, or reframed.** A terminal renderer is not a new stack. The one framing that could count is **PowerShell driving native Windows UI (WPF)**, i.e. a "Windows desktop / WPF" stack. See [07](07-powershell-adapter.md).
+3. **PowerShell: post-hackathon, or reframed.** A terminal renderer is not a new stack. The one framing that could count is **PowerShell driving native Windows UI (WPF)**, i.e. a "Windows desktop / WPF" stack. See [07](https://github.com/amit-ksh/openui-powershell/blob/main/docs/07-powershell-adapter.md).
 4. **Unity: post-hackathon**, as already planned.
 
 ## 5. Gaps in the spec to fix

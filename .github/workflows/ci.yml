@@ -66,7 +66,7 @@ jobs:
           grep -qF "editor plugin: ok" test-summary.txt
 
   package:
-    name: Build release archives (Godot, Blender, PowerShell)
+    name: Build release archives (addon and demo zips, SHA256SUMS)
     runs-on: ubuntu-latest
     needs: test
     steps:
@@ -74,80 +74,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Build all zips and SHA256SUMS.txt
-        shell: bash   # pwsh is preinstalled on GitHub's ubuntu runners; package_all.sh calls it for the PowerShell zip
-        run: bash tools/package_all.sh
+      - name: Build the zips and SHA256SUMS.txt
+        shell: bash
+        run: bash tools/package.sh
       - name: Check the archives
         shell: bash
         run: |
           ls -l dist
-          for f in openui-godot-*.zip openui_blender-*.zip openui-powershell-*.zip; do ls dist/$f >/dev/null; done
           (cd dist && sha256sum -c SHA256SUMS.txt)
           python3 - <<'PY'
           import glob, zipfile
-          def names(p): return zipfile.ZipFile(glob.glob(p)[0]).namelist()
-          assert "addons/openui/plugin.cfg" in names("dist/openui-godot-0.*.zip")
-          assert "blender_manifest.toml" in names("dist/openui_blender-*.zip")
-          ps = names("dist/openui-powershell-*.zip")
-          assert "OpenUI/OpenUI.psd1" in ps and "OpenUI/LICENSE" in ps and not [n for n in ps if "tests/" in n]
+          def names(p):
+              files = glob.glob(p)
+              assert len(files) == 1, p
+              return zipfile.ZipFile(files[0]).namelist()
+          addon = names("dist/openui-godot-0.*.zip")
+          assert "addons/openui/plugin.cfg" in addon
+          assert "addons/openui/LICENSE" in addon
+          demo = names("dist/openui-godot-demo-*.zip")
+          assert any(n.endswith("/addons/openui/plugin.cfg") for n in demo)
+          assert any(n.endswith("/project.godot") for n in demo)
           PY
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: openui-release
+          name: openui-godot-release
           path: |
             dist/*.zip
             dist/SHA256SUMS.txt
           if-no-files-found: error
-
-  blender-core:
-    name: Blender host core (Python 3.11 and 3.13)
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python: ["3.11", "3.13"]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - name: Conformance, prompt and net tests (no bpy)
-        run: bash blender/tools/test.sh --no-blender
-
-  powershell:
-    name: PowerShell host (Windows PowerShell 5.1 and PowerShell 7)
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Windows PowerShell 5.1
-        shell: powershell
-        run: powershell -NoProfile -File powershell\tools\test.ps1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: PowerShell 7
-        shell: pwsh
-        run: pwsh -NoProfile -File powershell\tools\test.ps1; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-  blender-ui:
-    name: Blender host UI and extension (Blender 4.2 LTS, background)
-    runs-on: ubuntu-latest
-    env:
-      BLENDER_TARBALL: blender-4.2.23-linux-x64
-    steps:
-      - uses: actions/checkout@v4
-      - name: System libraries for headless Blender
-        run: sudo apt-get update -q && sudo apt-get install -yq libegl1 libgl1 libxi6 libxkbcommon0 libxfixes3 libxrender1 libxxf86vm1 libsm6
-      - name: Restore Blender
-        id: blender-cache
-        uses: actions/cache@v4
-        with:
-          path: .ci/blender
-          key: ${{ env.BLENDER_TARBALL }}
-      - name: Download Blender
-        if: steps.blender-cache.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p .ci/blender
-          curl -fsSL "https://download.blender.org/release/Blender4.2/${BLENDER_TARBALL}.tar.xz" -o /tmp/blender.tar.xz
-          curl -fsSL "https://download.blender.org/release/Blender4.2/blender-4.2.23.sha256" -o /tmp/blender.sha256
-          (cd /tmp && grep "${BLENDER_TARBALL}.tar.xz" blender.sha256 | sed "s#${BLENDER_TARBALL}.tar.xz#blender.tar.xz#" | sha256sum -c -)
-          tar -xJf /tmp/blender.tar.xz -C .ci/blender --strip-components=1
-      - name: All Blender tests (python + bpy UI + packaged extension)
-        run: BLENDER="$PWD/.ci/blender/blender" bash blender/tools/test.sh

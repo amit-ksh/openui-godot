@@ -13,12 +13,12 @@ Read in this order:
 | 03 | [OpenUI Lang implementation notes](03-openui-lang-implementation-notes.md) | What the parser and runtime must do, and the traps |
 | 04 | [Library and dependency management](04-library-and-dependency-management.md) | Component libraries, versioning, shared core, third-party deps, licenses, packaging |
 | 05 | [Godot adapter](05-godot-adapter.md) | The submission: editor dock and runtime SDK |
-| 06 | [Blender adapter](06-blender-adapter.md) | Second host, after Godot ships |
-| 07 | [PowerShell adapter](07-powershell-adapter.md) | Third host, and how to make it count as a new stack |
+| 06 | [Blender adapter](https://github.com/amit-ksh/openui-blender/blob/main/docs/06-blender-adapter.md) | Second host, after Godot ships |
+| 07 | [PowerShell adapter](https://github.com/amit-ksh/openui-powershell/blob/main/docs/07-powershell-adapter.md) | Third host, and how to make it count as a new stack |
 | 08 | [LLM transport and prompting](08-llm-transport-and-prompting.md) | Endpoints, system prompt, streaming HTTP, keys |
 | 09 | [Security](09-security.md) | The parts of the spec's security model we keep |
 | 10 | [Testing and conformance](10-testing-and-conformance.md) | Official fixtures, harnesses, host smoke tests |
 | 11 | [Submission checklist](11-submission-checklist.md) | Everything the judges and the form need |
 | 12 | [Decision log](12-decisions.md) | Decisions in ADR form, with open questions |
 
-Source spec: `../OpenUI-connector-Complete-Specification.docx` (v0.1, 10 Dec 2026). These docs supersede it where they disagree, because the spec was written as a product PRD and the hackathon judges something narrower.
+Source spec: the original monorepo, https://github.com/amit-ksh/openui-connector (v0.1, 10 Dec 2026). These docs supersede it where they disagree, because the spec was written as a product PRD and the hackathon judges something narrower.

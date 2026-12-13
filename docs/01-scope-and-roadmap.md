@@ -45,8 +45,8 @@ Today: Thu 2026-12-10. Hard deadline: **Sun 2026-12-20, 11:59 PM PT** (Mon Dec 2
 
 | Phase | Content |
 |-------|---------|
-| P1 Blender | Port the core to Python (same architecture and fixture harness), N-panel `UILayout` renderer, Blender Extension packaging. Differentiate from the existing two entries. See [06](06-blender-adapter.md). |
-| P2 PowerShell | PowerShell 7 module. Preferred: WPF window renderer (Windows-native UI). Optional: a console renderer. See [07](07-powershell-adapter.md). |
+| P1 Blender | Port the core to Python (same architecture and fixture harness), N-panel `UILayout` renderer, Blender Extension packaging. Differentiate from the existing two entries. See [06](https://github.com/amit-ksh/openui-blender/blob/main/docs/06-blender-adapter.md). |
+| P2 PowerShell | PowerShell 7 module. Preferred: WPF window renderer (Windows-native UI). Optional: a console renderer. See [07](https://github.com/amit-ksh/openui-powershell/blob/main/docs/07-powershell-adapter.md). |
 | P3 Unity | UPM package, C# core (or reuse the community .NET `OpenUI.Lang.Core` after a license and conformance check), UI Toolkit renderer |
 | P4 Hardening | Adapter template, shared fixture runner across languages, signed releases, Asset Library and Blender Extensions listings, docs site |
 
